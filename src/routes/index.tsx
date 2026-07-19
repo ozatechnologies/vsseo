@@ -26,13 +26,14 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Best Skin Clinic in Surat & Ahmedabad | Viva Skin Clinic | Dr. Akash Satasiya" },
-      { name: "description", content: "Viva Skin Clinic offers full-time skin, hair, laser, aesthetic and wellness care in Surat, with Skin & Hair OPD available in Ahmedabad twice a month on Sunday under Dr. Akash Satasiya." },
-      { property: "og:title", content: "Viva Skin Clinic — Surat" },
+      { title: "Best Skin Clinic in Surat | Viva Skin Clinic" },
+      { name: "description", content: "Viva Skin Clinic offers full-time skin, hair, laser & wellness care in Surat, with Skin & Hair OPD in Ahmedabad twice a month on Sunday. Dr. Akash Satasiya." },
+      { property: "og:title", content: "Best Skin Clinic in Surat | Viva Skin Clinic" },
       { property: "og:description", content: "Premium skin, hair, laser & wellness clinic in Surat. Book a consultation with Dr. Akash Satasiya." },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: "https://vivaskincare.in/" },
+      { property: "og:image", content: "https://vivaskincare.in/og-image.jpg" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://vivaskincare.in/" }],
   }),
   component: Home,
 });

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, X, Send } from "lucide-react";
-import { useServerFn } from "@tanstack/react-start";
 import { submitLead } from "@/lib/leads.functions";
 import { CALL_LINK, WHATSAPP_LINK, SURAT, AHMEDABAD } from "@/lib/site";
 
@@ -103,7 +102,6 @@ export function Chatbot() {
   const [location, setLocation] = useState<"Surat" | "Ahmedabad" | "">("");
   const [form, setForm] = useState({ name: "", mobile: "", city: "", duration: "", mode: "" });
   const [field, setField] = useState<"name" | "mobile" | "city" | "duration" | "mode" | null>(null);
-  const submit = useServerFn(submitLead);
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -172,16 +170,14 @@ export function Chatbot() {
     pushBot(t.submitting);
     try {
       const summary = messages.map((m) => `${m.from}: ${m.text}`).join("\n");
-      await submit({
-        data: {
-          name: next.name, mobile: next.mobile, city: next.city,
-          concern, language: lang,
-          problem_duration: next.duration,
-          preferred_mode: mode,
-          preferred_location: location || undefined,
-          source: "chatbot",
-          chat_summary: summary,
-        },
+      await submitLead({
+        name: next.name, mobile: next.mobile, city: next.city,
+        concern, language: lang,
+        problem_duration: next.duration,
+        preferred_mode: mode,
+        preferred_location: location || undefined,
+        source: "chatbot",
+        chat_summary: summary,
       });
       pushBot(t.recommend);
       pushBot(t.saved);

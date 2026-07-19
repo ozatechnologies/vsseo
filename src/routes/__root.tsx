@@ -1,14 +1,5 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  Outlet,
-  Link,
-  createRootRouteWithContext,
-  useRouter,
-  HeadContent,
-  Scripts,
-} from "@tanstack/react-router";
-
-import appCss from "../styles.css?url";
+import { Outlet, Link, createRootRouteWithContext, useRouter } from "@tanstack/react-router";
+import "../styles.css";
 
 function NotFoundComponent() {
   return (
@@ -67,22 +58,21 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRouteWithContext<{ queryClient?: never }>()({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Best Skin Clinic in Surat, Gujarat | Viva Skin Clinic | Dr. Akash Satasiya" },
-      { name: "description", content: "Viva Skin Clinic in Surat offers dermatology, cosmetology, hair restoration, laser treatments, aesthetic procedures, and medical weight loss under the guidance of Dr. Akash Satasiya. Book your consultation today." },
+      { title: "Best Skin Clinic in Surat | Viva Skin Clinic" },
+      { name: "description", content: "Viva Skin Clinic in Surat offers dermatology, hair restoration, laser treatments, aesthetic procedures and medical weight loss under Dr. Akash Satasiya. Book a consultation today." },
       { name: "author", content: "Viva Skin Clinic" },
       { property: "og:site_name", content: "Viva Skin Clinic" },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "/og-image.jpg" },
+      { property: "og:image", content: "https://vivaskincare.in/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#5a2030" },
     ],
     links: [
-      { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/og-image.jpg" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
@@ -98,7 +88,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@type": "MedicalClinic",
               "@id": "#viva-surat",
               name: "Viva Skin Clinic — Surat",
-              image: "/og-image.jpg",
+              url: "https://vivaskincare.in/locations/surat",
+              image: "https://vivaskincare.in/og-image.jpg",
               telephone: "+91-9978670270",
               email: "satasiyaakash786@gmail.com",
               address: {
@@ -108,13 +99,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               },
               medicalSpecialty: ["Dermatology", "CosmeticDermatology"],
               founder: { "@type": "Physician", name: "Dr. Akash Satasiya" },
+              openingHoursSpecification: [
+                { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday"], opens: "10:00", closes: "20:00" },
+                { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday"], opens: "10:00", closes: "18:00" },
+              ],
               sameAs: ["https://www.instagram.com/viva_skin_clinic"],
             },
             {
               "@type": "MedicalClinic",
               "@id": "#viva-ahmedabad",
               name: "Viva Skin Clinic — Ahmedabad OPD",
-              description: "Skin & Hair OPD only, twice a month on Sunday.",
+              url: "https://vivaskincare.in/locations/ahmedabad",
+              description: "Skin & Hair OPD only. Available twice a month on Sunday. Full treatments available at Surat center.",
               telephone: "+91-9978670270",
               address: {
                 "@type": "PostalAddress",
@@ -122,6 +118,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 addressLocality: "Ahmedabad", addressRegion: "Gujarat", postalCode: "382350", addressCountry: "IN",
               },
               medicalSpecialty: ["Dermatology"],
+              openingHoursSpecification: [
+                { "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday"], opens: "10:00", closes: "14:00" },
+              ],
               parentOrganization: { "@id": "#viva-surat" },
             },
           ],
@@ -129,32 +128,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
   }),
-  shellComponent: RootShell,
-  component: RootComponent,
+  component: () => <Outlet />,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });
-
-function RootShell({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  );
-}
-
-function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      <Outlet />
-    </QueryClientProvider>
-  );
-}

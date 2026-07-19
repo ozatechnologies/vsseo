@@ -20,9 +20,9 @@ export const Route = createFileRoute("/services/$slug")({
       { title: loaderData?.service.metaTitle ?? "Service | Viva Skin Clinic" },
       { name: "description", content: loaderData?.service.metaDescription ?? "" },
       { property: "og:title", content: loaderData?.service.title ?? "" },
-      { property: "og:url", content: `/services/${params.slug}` },
+      { property: "og:url", content: `https://vivaskincare.in/services/${params.slug}` },
     ],
-    links: [{ rel: "canonical", href: `/services/${params.slug}` }],
+    links: [{ rel: "canonical", href: `https://vivaskincare.in/services/${params.slug}` }],
     scripts: loaderData?.service.faqs ? [{
       type: "application/ld+json",
       children: JSON.stringify({

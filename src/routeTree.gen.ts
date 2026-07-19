@@ -9,32 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
-import { Route as SitemapRouteImport } from './routes/sitemap'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as ResultsRouteImport } from './routes/results'
-import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as DrHirenSevaniRouteImport } from './routes/dr-hiren-sevani'
 import { Route as DrAkashSatasiyaRouteImport } from './routes/dr-akash-satasiya'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ClinicGalleryRouteImport } from './routes/clinic-gallery'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as LocationsSuratRouteImport } from './routes/locations.surat'
 import { Route as LocationsAhmedabadRouteImport } from './routes/locations.ahmedabad'
 
-const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
-  id: '/terms-and-conditions',
-  path: '/terms-and-conditions',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapRoute = SitemapRouteImport.update({
-  id: '/sitemap',
-  path: '/sitemap',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
@@ -43,11 +29,6 @@ const ServicesRoute = ServicesRouteImport.update({
 const ResultsRoute = ResultsRouteImport.update({
   id: '/results',
   path: '/results',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
-  id: '/privacy-policy',
-  path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DrHirenSevaniRoute = DrHirenSevaniRouteImport.update({
@@ -68,11 +49,6 @@ const ContactRoute = ContactRouteImport.update({
 const ClinicGalleryRoute = ClinicGalleryRouteImport.update({
   id: '/clinic-gallery',
   path: '/clinic-gallery',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -104,16 +80,12 @@ const LocationsAhmedabadRoute = LocationsAhmedabadRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/admin': typeof AdminRoute
   '/clinic-gallery': typeof ClinicGalleryRoute
   '/contact': typeof ContactRoute
   '/dr-akash-satasiya': typeof DrAkashSatasiyaRoute
   '/dr-hiren-sevani': typeof DrHirenSevaniRoute
-  '/privacy-policy': typeof PrivacyPolicyRoute
   '/results': typeof ResultsRoute
   '/services': typeof ServicesRouteWithChildren
-  '/sitemap': typeof SitemapRoute
-  '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/locations/ahmedabad': typeof LocationsAhmedabadRoute
   '/locations/surat': typeof LocationsSuratRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -121,16 +93,12 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/admin': typeof AdminRoute
   '/clinic-gallery': typeof ClinicGalleryRoute
   '/contact': typeof ContactRoute
   '/dr-akash-satasiya': typeof DrAkashSatasiyaRoute
   '/dr-hiren-sevani': typeof DrHirenSevaniRoute
-  '/privacy-policy': typeof PrivacyPolicyRoute
   '/results': typeof ResultsRoute
   '/services': typeof ServicesRouteWithChildren
-  '/sitemap': typeof SitemapRoute
-  '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/locations/ahmedabad': typeof LocationsAhmedabadRoute
   '/locations/surat': typeof LocationsSuratRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -139,16 +107,12 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/admin': typeof AdminRoute
   '/clinic-gallery': typeof ClinicGalleryRoute
   '/contact': typeof ContactRoute
   '/dr-akash-satasiya': typeof DrAkashSatasiyaRoute
   '/dr-hiren-sevani': typeof DrHirenSevaniRoute
-  '/privacy-policy': typeof PrivacyPolicyRoute
   '/results': typeof ResultsRoute
   '/services': typeof ServicesRouteWithChildren
-  '/sitemap': typeof SitemapRoute
-  '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/locations/ahmedabad': typeof LocationsAhmedabadRoute
   '/locations/surat': typeof LocationsSuratRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -158,16 +122,12 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
-    | '/admin'
     | '/clinic-gallery'
     | '/contact'
     | '/dr-akash-satasiya'
     | '/dr-hiren-sevani'
-    | '/privacy-policy'
     | '/results'
     | '/services'
-    | '/sitemap'
-    | '/terms-and-conditions'
     | '/locations/ahmedabad'
     | '/locations/surat'
     | '/services/$slug'
@@ -175,16 +135,12 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
-    | '/admin'
     | '/clinic-gallery'
     | '/contact'
     | '/dr-akash-satasiya'
     | '/dr-hiren-sevani'
-    | '/privacy-policy'
     | '/results'
     | '/services'
-    | '/sitemap'
-    | '/terms-and-conditions'
     | '/locations/ahmedabad'
     | '/locations/surat'
     | '/services/$slug'
@@ -192,16 +148,12 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
-    | '/admin'
     | '/clinic-gallery'
     | '/contact'
     | '/dr-akash-satasiya'
     | '/dr-hiren-sevani'
-    | '/privacy-policy'
     | '/results'
     | '/services'
-    | '/sitemap'
-    | '/terms-and-conditions'
     | '/locations/ahmedabad'
     | '/locations/surat'
     | '/services/$slug'
@@ -210,36 +162,18 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  AdminRoute: typeof AdminRoute
   ClinicGalleryRoute: typeof ClinicGalleryRoute
   ContactRoute: typeof ContactRoute
   DrAkashSatasiyaRoute: typeof DrAkashSatasiyaRoute
   DrHirenSevaniRoute: typeof DrHirenSevaniRoute
-  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ResultsRoute: typeof ResultsRoute
   ServicesRoute: typeof ServicesRouteWithChildren
-  SitemapRoute: typeof SitemapRoute
-  TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   LocationsAhmedabadRoute: typeof LocationsAhmedabadRoute
   LocationsSuratRoute: typeof LocationsSuratRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/terms-and-conditions': {
-      id: '/terms-and-conditions'
-      path: '/terms-and-conditions'
-      fullPath: '/terms-and-conditions'
-      preLoaderRoute: typeof TermsAndConditionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap': {
-      id: '/sitemap'
-      path: '/sitemap'
-      fullPath: '/sitemap'
-      preLoaderRoute: typeof SitemapRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/services': {
       id: '/services'
       path: '/services'
@@ -252,13 +186,6 @@ declare module '@tanstack/react-router' {
       path: '/results'
       fullPath: '/results'
       preLoaderRoute: typeof ResultsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy-policy': {
-      id: '/privacy-policy'
-      path: '/privacy-policy'
-      fullPath: '/privacy-policy'
-      preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dr-hiren-sevani': {
@@ -287,13 +214,6 @@ declare module '@tanstack/react-router' {
       path: '/clinic-gallery'
       fullPath: '/clinic-gallery'
       preLoaderRoute: typeof ClinicGalleryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -349,16 +269,12 @@ const ServicesRouteWithChildren = ServicesRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  AdminRoute: AdminRoute,
   ClinicGalleryRoute: ClinicGalleryRoute,
   ContactRoute: ContactRoute,
   DrAkashSatasiyaRoute: DrAkashSatasiyaRoute,
   DrHirenSevaniRoute: DrHirenSevaniRoute,
-  PrivacyPolicyRoute: PrivacyPolicyRoute,
   ResultsRoute: ResultsRoute,
   ServicesRoute: ServicesRouteWithChildren,
-  SitemapRoute: SitemapRoute,
-  TermsAndConditionsRoute: TermsAndConditionsRoute,
   LocationsAhmedabadRoute: LocationsAhmedabadRoute,
   LocationsSuratRoute: LocationsSuratRoute,
 }

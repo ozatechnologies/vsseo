@@ -32,15 +32,11 @@ export function Footer() {
               ["/dr-akash-satasiya", "Dr. Akash Satasiya"],
               ["/dr-hiren-sevani", "Dr. Hiren Sevani"],
               ["/services", "Services"],
-
               ["/results", "Results"],
               ["/clinic-gallery", "Gallery"],
               ["/locations/surat", "Surat Center"],
               ["/locations/ahmedabad", "Ahmedabad OPD"],
               ["/contact", "Contact"],
-              ["/privacy-policy", "Privacy Policy"],
-              ["/terms-and-conditions", "Terms"],
-              ["/sitemap", "Sitemap"],
             ].map(([to, label]) => (
               <li key={to}>
                 <Link to={to} className="hover:opacity-100">{label}</Link>

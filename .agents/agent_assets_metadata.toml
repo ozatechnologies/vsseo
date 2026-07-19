@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "K-Hd9-SajrZqJUgnpFpGZ"
+uri = "file://seo-changes-report.pdf"
+type = "pdf"
+title = "Viva Skin Clinic — SEO Changes Report"

@@ -6,13 +6,13 @@ import { MapPin, Stethoscope, Award, Check } from "lucide-react";
 export const Route = createFileRoute("/dr-hiren-sevani")({
   head: () => ({
     meta: [
-      { title: "Dr. Hiren Sevani | Homeopathic Physician — Viva Skin Clinic Surat" },
-      { name: "description", content: "Dr. Hiren Sevani (BHMS, SCPH & SCPH+) — Homeopathic physician at Viva Skin Clinic Surat. Special interest in infertility, hormonal, women's health, sexual medicine, allergic disorders and chronic skin diseases." },
-      { property: "og:title", content: "Dr. Hiren Sevani — Homeopathic Physician" },
-      { property: "og:image", content: "/og-image.jpg" },
-      { property: "og:url", content: "/dr-hiren-sevani" },
+      { title: "Dr. Hiren Sevani — Homeopathy | Viva Skin Clinic Surat" },
+      { name: "description", content: "Dr. Hiren Sevani (BHMS, SCPH+) at Viva Skin Clinic Surat. Homeopathic care for infertility, hormonal disorders, women's health, sexual medicine and chronic skin conditions." },
+      { property: "og:title", content: "Dr. Hiren Sevani — Homeopathy | Viva Skin Clinic" },
+      { property: "og:image", content: "https://vivaskincare.in/og-image.jpg" },
+      { property: "og:url", content: "https://vivaskincare.in/dr-hiren-sevani" },
     ],
-    links: [{ rel: "canonical", href: "/dr-hiren-sevani" }],
+    links: [{ rel: "canonical", href: "https://vivaskincare.in/dr-hiren-sevani" }],
     scripts: [{
       type: "application/ld+json",
       children: JSON.stringify({

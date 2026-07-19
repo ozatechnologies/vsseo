@@ -24,9 +24,9 @@ export const Route = createFileRoute("/results")({
         content:
           "Before-and-after patient results at Viva Skin Clinic Surat: acne, pigmentation, skin rejuvenation and more.",
       },
-      { property: "og:url", content: "/results" },
+      { property: "og:url", content: "https://vivaskincare.in/results" },
     ],
-    links: [{ rel: "canonical", href: "/results" }],
+    links: [{ rel: "canonical", href: "https://vivaskincare.in/results" }],
   }),
 
   component: ResultsPage,

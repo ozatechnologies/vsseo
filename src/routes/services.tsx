@@ -6,11 +6,11 @@ import { ArrowRight } from "lucide-react";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Skin, Hair, Laser & Aesthetic Services in Surat | Viva Skin Clinic" },
-      { name: "description", content: "Explore dermatology, cosmetic treatments, hair restoration, laser, PRP, GFC, Hydra Facial, Botox, fillers and weight loss services at Viva Skin Clinic Surat." },
-      { property: "og:url", content: "/services" },
+      { title: "Skin & Hair Services in Surat | Viva Skin Clinic" },
+      { name: "description", content: "Dermatology, hair restoration, laser, PRP, GFC, Hydra Facial, Botox, fillers and weight loss services at Viva Skin Clinic Surat. Book a consultation." },
+      { property: "og:url", content: "https://vivaskincare.in/services" },
     ],
-    links: [{ rel: "canonical", href: "/services" }],
+    links: [{ rel: "canonical", href: "https://vivaskincare.in/services" }],
   }),
   component: ServicesLayout,
 });

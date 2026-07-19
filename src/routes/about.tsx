@@ -7,12 +7,12 @@ import clinic3 from "@/assets/clinic-3.jpg";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Viva Skin Clinic Surat | Dermatology, Aesthetic & Wellness Clinic" },
-      { name: "description", content: "Learn about Viva Skin Clinic, a comprehensive skin, hair, laser, aesthetic medicine, and wellness clinic in Surat founded by Dr. Akash Satasiya." },
-      { property: "og:title", content: "About Viva Skin Clinic" },
-      { property: "og:url", content: "/about" },
+      { title: "About Viva Skin Clinic Surat | Dr. Akash Satasiya" },
+      { name: "description", content: "Viva Skin Clinic is a comprehensive skin, hair, laser, aesthetic and wellness clinic in Surat, founded by Dr. Akash Satasiya. Evidence-based, personalized care." },
+      { property: "og:title", content: "About Viva Skin Clinic Surat" },
+      { property: "og:url", content: "https://vivaskincare.in/about" },
     ],
-    links: [{ rel: "canonical", href: "/about" }],
+    links: [{ rel: "canonical", href: "https://vivaskincare.in/about" }],
   }),
   component: () => (
     <SiteLayout>

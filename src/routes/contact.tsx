@@ -3,24 +3,22 @@ import { SiteLayout } from "@/components/SiteLayout";
 import { SITE, CALL_LINK, WHATSAPP_LINK, EMAIL_LINK, LOCATIONS, whatsappLinkFor } from "@/lib/site";
 import { Phone, MessageCircle, Mail, MapPin, Instagram, Navigation, Clock } from "lucide-react";
 import { useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import { submitLead } from "@/lib/leads.functions";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Viva Skin Clinic — Surat & Ahmedabad | Book Consultation with Dr. Akash Satasiya" },
-      { name: "description", content: "Contact Viva Skin Clinic. Surat: 104, V Plazza, Katargam (full-time). Ahmedabad OPD: 19 Rajmandir Residency, New Nikol (twice a month on Sunday). Call 99786 70270 or WhatsApp 9408325293." },
-      { property: "og:url", content: "/contact" },
+      { title: "Book Consultation in Surat | Viva Skin Clinic" },
+      { name: "description", content: "Book a consultation at Viva Skin Clinic. Surat: V Plazza, Katargam (full-time). Ahmedabad OPD: New Nikol (twice a month, Sunday). Call 99786 70270." },
+      { property: "og:url", content: "https://vivaskincare.in/contact" },
     ],
-    links: [{ rel: "canonical", href: "/contact" }],
+    links: [{ rel: "canonical", href: "https://vivaskincare.in/contact" }],
   }),
   component: ContactPage,
 });
 
 function ContactPage() {
-  const submit = useServerFn(submitLead);
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
 
@@ -29,7 +27,7 @@ function ContactPage() {
     const f = new FormData(e.currentTarget);
     setLoading(true);
     try {
-      await submit({ data: {
+      await submitLead({
         name: String(f.get("name") || ""),
         mobile: String(f.get("phone") || ""),
         concern: String(f.get("concern") || ""),
@@ -37,7 +35,7 @@ function ContactPage() {
         preferred_mode: String(f.get("time") || ""),
         preferred_location: String(f.get("location") || ""),
         source: "contact-form",
-      }});
+      });
       setDone(true);
       toast.success("Thank you! Redirecting you to WhatsApp…");
       (e.target as HTMLFormElement).reset();

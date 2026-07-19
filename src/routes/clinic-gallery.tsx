@@ -11,9 +11,9 @@ export const Route = createFileRoute("/clinic-gallery")({
     meta: [
       { title: "Clinic Gallery | Viva Skin Clinic Surat" },
       { name: "description", content: "Modern, hygienic and comfortable clinic environment at Viva Skin Clinic Surat." },
-      { property: "og:url", content: "/clinic-gallery" },
+      { property: "og:url", content: "https://vivaskincare.in/clinic-gallery" },
     ],
-    links: [{ rel: "canonical", href: "/clinic-gallery" }],
+    links: [{ rel: "canonical", href: "https://vivaskincare.in/clinic-gallery" }],
   }),
   component: () => (
     <SiteLayout>

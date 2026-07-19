@@ -5,13 +5,13 @@ import doctor from "@/assets/doctor.jpg";
 export const Route = createFileRoute("/dr-akash-satasiya")({
   head: () => ({
     meta: [
-      { title: "Dr. Akash Satasiya | Viva Skin Clinic Surat & Ahmedabad OPD" },
-      { name: "description", content: "Dr. Akash Satasiya is available full-time at Viva Skin Clinic Surat and for Skin & Hair OPD in Ahmedabad twice a month on Sunday. BHMS, Aesthetic Medicine, Hair Restoration, Wellness." },
-      { property: "og:title", content: "Dr. Akash Satasiya — Viva Skin Clinic" },
-      { property: "og:image", content: "/og-image.jpg" },
-      { property: "og:url", content: "/dr-akash-satasiya" },
+      { title: "Dr. Akash Satasiya | Viva Skin Clinic Surat" },
+      { name: "description", content: "Dr. Akash Satasiya — BHMS, Aesthetic Medicine & Hair Restoration. Full-time at Viva Skin Clinic Surat; Skin & Hair OPD in Ahmedabad twice a month on Sunday." },
+      { property: "og:title", content: "Dr. Akash Satasiya | Viva Skin Clinic Surat" },
+      { property: "og:image", content: "https://vivaskincare.in/og-image.jpg" },
+      { property: "og:url", content: "https://vivaskincare.in/dr-akash-satasiya" },
     ],
-    links: [{ rel: "canonical", href: "/dr-akash-satasiya" }],
+    links: [{ rel: "canonical", href: "https://vivaskincare.in/dr-akash-satasiya" }],
     scripts: [{
       type: "application/ld+json",
       children: JSON.stringify({

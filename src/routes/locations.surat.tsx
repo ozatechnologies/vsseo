@@ -3,30 +3,58 @@ import { SiteLayout } from "@/components/SiteLayout";
 import { SURAT, AHMEDABAD, CALL_LINK, whatsappLinkFor } from "@/lib/site";
 import { Phone, MessageCircle, Navigation, MapPin, Clock, Check } from "lucide-react";
 
+const FAQS = [
+  {
+    q: "What are Viva Skin Clinic's weekday timings in Surat?",
+    a: "Viva Skin Clinic Surat is open Monday through Friday and Saturday for full-time consultations and procedures. To confirm exact hours and availability for a specific day, WhatsApp or call 99786 70270.",
+  },
+  {
+    q: "Do I need an appointment at the Surat clinic?",
+    a: "Yes, an appointment is recommended to minimise wait times. You can book via phone, WhatsApp, or the contact form on this website. Walk-ins are accommodated subject to availability.",
+  },
+  {
+    q: "What services are available at Viva Skin Clinic Surat?",
+    a: "The Surat center offers dermatology, skin treatments, hair treatments, nail disorders, laser procedures, PRP, GFC, Hydra Facial, Botox, fillers, hair restoration, cosmetic dermatology, medical weight loss, wellness programs, and homeopathic care with Dr. Hiren Sevani.",
+  },
+];
+
 export const Route = createFileRoute("/locations/surat")({
   head: () => ({
     meta: [
-      { title: "Viva Skin Clinic Surat | Skin, Hair, Laser & Aesthetic Clinic in Katargam" },
-      { name: "description", content: "Viva Skin Clinic, Surat — full-time dermatology, cosmetology, hair restoration, laser, aesthetic medicine and medical weight loss at V Plazza, Katargam. Dr. Akash Satasiya." },
-      { property: "og:title", content: "Viva Skin Clinic — Surat Center" },
-      { property: "og:url", content: "/locations/surat" },
+      { title: "Skin Clinic Katargam Surat | Viva Skin Clinic" },
+      { name: "description", content: "Viva Skin Clinic Surat — full-time dermatology, hair restoration, laser & aesthetic medicine at V Plazza, Katargam. Dr. Akash Satasiya. Weekdays & Saturday." },
+      { property: "og:title", content: "Skin Clinic Katargam Surat | Viva Skin Clinic" },
+      { property: "og:url", content: "https://vivaskincare.in/locations/surat" },
     ],
-    links: [{ rel: "canonical", href: "/locations/surat" }],
-    scripts: [{
-      type: "application/ld+json",
-      children: JSON.stringify({
-        "@context":"https://schema.org","@type":"MedicalClinic",
-        name: "Viva Skin Clinic — Surat",
-        telephone: "+91-9978670270",
-        address: {
-          "@type":"PostalAddress",
-          streetAddress: "104-1st floor, V PLAZZA Building, Opp. Laxmi Enclave, Nr. Gajera School, Katargam",
-          addressLocality: "Surat", addressRegion: "Gujarat", postalCode: "395004", addressCountry: "IN",
-        },
-        medicalSpecialty: ["Dermatology","CosmeticDermatology"],
-        openingHours: "Mo-Sa 10:00-20:00",
-      }),
-    }],
+    links: [{ rel: "canonical", href: "https://vivaskincare.in/locations/surat" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org", "@type": "MedicalClinic",
+          name: "Viva Skin Clinic — Surat",
+          url: "https://vivaskincare.in/locations/surat",
+          telephone: "+91-9978670270",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "104-1st floor, V PLAZZA Building, Opp. Laxmi Enclave, Nr. Gajera School, Katargam",
+            addressLocality: "Surat", addressRegion: "Gujarat", postalCode: "395004", addressCountry: "IN",
+          },
+          medicalSpecialty: ["Dermatology", "CosmeticDermatology"],
+          openingHours: "Mo-Sa 10:00-20:00",
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org", "@type": "FAQPage",
+          mainEntity: FAQS.map((f) => ({
+            "@type": "Question", name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      },
+    ],
   }),
   component: SuratPage,
 });
@@ -76,6 +104,66 @@ function SuratPage() {
             ))}
           </ul>
           <Link to="/contact" className="mt-5 inline-flex rounded-full bg-primary text-primary-foreground px-5 py-2.5 text-sm">Book Consultation</Link>
+        </div>
+      </section>
+
+      {/* About the Katargam location */}
+      <section className="bg-secondary/30">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 py-14">
+          <h2 className="text-2xl md:text-3xl font-semibold text-primary">
+            About Our Katargam, Surat Clinic
+          </h2>
+          <div className="mt-5 space-y-4 text-muted-foreground">
+            <p>
+              Viva Skin Clinic is located on the 1st floor of V Plazza Building, Katargam — one of Surat's
+              most accessible and well-connected areas. The clinic is situated opposite Laxmi Enclave
+              and near Gajera School, making it easy to find whether you're travelling by auto-rickshaw,
+              two-wheeler or car. Street parking is available directly outside the building, and the
+              landmark is well-known to local drivers.
+            </p>
+            <p>
+              Katargam is a central residential and commercial hub in Surat, and the clinic's weekday
+              availability makes it convenient for working professionals and families alike. Patients
+              from across Surat — including Varachha, Udhna, Adajan and City Light — regularly visit
+              for weekday consultations. If you're looking for the <strong>best skin clinic in Katargam</strong>,
+              Viva Skin Clinic offers a full spectrum of dermatology and aesthetic services under
+              one roof.
+            </p>
+            <p>
+              As a <strong>dermatologist in Surat available on weekdays</strong>, Dr. Akash Satasiya
+              provides evidence-based care for every skin and hair concern — from acne and pigmentation
+              to hair fall, hair restoration, laser treatments and medical weight loss. The clinic
+              uses advanced technology for procedures including PRP, GFC, Hydra Facial, laser hair
+              removal, Q-switch laser, and more.
+            </p>
+            <p>
+              For patients seeking <strong>hair fall treatment in Surat</strong>, the clinic offers
+              comprehensive diagnosis — blood work analysis, scalp assessment, PRP and GFC therapy —
+              all managed by Dr. Akash Satasiya with personalised treatment plans tailored to each
+              patient's condition and goals. Homeopathic consultation with Dr. Hiren Sevani (BHMS,
+              SCPH+) is also available at the Surat center for patients preferring a holistic approach
+              to skin, hair and chronic health conditions.
+            </p>
+            <p>
+              Whether you are visiting for a routine skin check, a specific aesthetic procedure, or
+              a long-term wellness program, the Surat clinic operates as a complete center of
+              excellence — with a trained support team, hygienic environment, and all procedures
+              performed under direct doctor supervision.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQs */}
+      <section className="mx-auto max-w-3xl px-4 sm:px-6 py-12">
+        <h2 className="text-2xl font-semibold text-primary text-center">Frequently Asked Questions</h2>
+        <div className="mt-6 space-y-3">
+          {FAQS.map((f) => (
+            <details key={f.q} className="group rounded-xl bg-card border border-border p-4">
+              <summary className="cursor-pointer font-medium text-primary">{f.q}</summary>
+              <p className="mt-2 text-sm text-muted-foreground">{f.a}</p>
+            </details>
+          ))}
         </div>
       </section>
 

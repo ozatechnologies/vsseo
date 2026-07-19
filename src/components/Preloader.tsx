@@ -20,7 +20,7 @@ export function Preloader() {
       }`}
       aria-hidden
     >
-      <img src={logo} alt="" className="h-28 w-auto rounded-xl shadow-elegant animate-shimmer" />
+      <img src={logo} alt="Viva Skin Clinic" className="h-28 w-auto rounded-xl shadow-elegant animate-shimmer" />
     </div>
   );
 }
